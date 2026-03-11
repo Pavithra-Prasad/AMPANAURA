@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - AA & Co</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://www.paypal.com/sdk/js?client-id=ARni1CRii_81csbGahfW53KpBEyjT2iHiPKHdtaDC8cnaZ3BsAmgLuMm2nOu3ofRuMa6lXDYyLcbERYe&currency=USD"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+
+    <style>
+        body {
+            background-color: white;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .checkout-container {
+            background-color: #afbfae;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            max-width: 700px;
+            margin: 50px auto;
+        }
+
+        .checkout-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        h4 {
+            margin-bottom: 15px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .order-summary ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .order-summary ul li {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .order-summary ul li span {
+            float: right;
+        }
+
+        .btn-success {
+            background-color: #28a745;
+            border: none;
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+    <div class="checkout-container">
+        <h2>Checkout</h2>
+        <div id="paypal-button-container"></div>
+
+        <div class="order-summary mt-4">
+            <h4>Order Summary</h4>
+            <ul id="order-items">
+                <!-- Dynamically populated list -->
+            </ul>
+            <p id="total-amount"><strong>Total: $0.00</strong></p>
+        </div>
+    </div>
+
+    <script>
+        // Fetch cart items from localStorage
+        const cartItems = JSON.parse(localStorage.getItem('cart')) || [];
+
+        // Function to calculate the total amount
+        function calculateTotal() {
+            return cartItems.reduce((total, item) => total + (item.price * item.quantity), 0).toFixed(2);
+        }
+
+        // Function to render the cart items and total in the order summary
+        function renderOrderSummary() {
+            const orderItemsContainer = document.getElementById("order-items");
+            const totalAmountContainer = document.getElementById("total-amount");
+
+            // Clear the existing list
+            orderItemsContainer.innerHTML = "";
+
+            // Add each item to the list
+            cartItems.forEach(item => {
+                const listItem = document.createElement("li");
+                listItem.innerHTML = `${item.name} <span>$${item.price.toFixed(2)} x ${item.quantity} = $${(item.price * item.quantity).toFixed(2)}</span>`;
+                orderItemsContainer.appendChild(listItem);
+            });
+
+            // Update the total amount
+            totalAmountContainer.innerHTML = `<strong>Total: $${calculateTotal()}</strong>`;
+        }
+
+        // Initial rendering of the order summary
+        renderOrderSummary();
+
+        // Render PayPal button
+        paypal.Buttons({
+            createOrder: function(data, actions) {
+                const totalAmount = calculateTotal(); // Use the calculated total
+                return actions.order.create({
+                    purchase_units: [{
+                        amount: {
+                            value: totalAmount // Pass the total amount to PayPal
+                        }
+                    }]
+                });
+            },
+            onApprove: function(data, actions) {
+                return actions.order.capture().then(function(details) {
+                    alert('Transaction completed by ' + details.payer.name.given_name);
+
+                    const billDetails = `
+                    <style="text-align: center; margin-top: 50px; font-family: Arial, sans-serif;">
+                <h3 style="color: #28a745;">Payment Successful!</h3>
+                        <p>Transaction ID: ${details.id}</p>
+                        <p>Payer Name: ${details.payer.name.given_name} ${details.payer.name.surname}</p>
+                        <p>Email: ${details.payer.email_address}</p>
+                        <p>Amount: $${details.purchase_units[0].amount.value}</p>
+                        <button 
+                    style="margin-top: 20px; padding: 10px 20px; background-color: #AFBFAE; color: white; border: none; border-radius: 5px; cursor: pointer;"
+                    onclick="window.location.href='categories.html'">
+                    Back to Categories
+                </button>
+                <button 
+                    style="margin-top: 20px; margin-left: 10px; padding: 10px 20px; background-color: #AFBFAE; color: white; border: none; border-radius: 5px; cursor: pointer;"
+                    onclick="generatePDF()">
+                    Print PDF
+                </button>
+                    `;
+
+                    document.body.innerHTML = billDetails;
+                });
+            },
+            onError: function(err) {
+                console.error(err);
+                alert('An error occurred during the transaction. Please try again.');
+            }
+        }).render('#paypal-button-container');
+
+        // Dummy Payment Form Submission
+        document.getElementById("dummyPaymentForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const dummyName = document.getElementById("dummyName").value;
+            const dummyEmail = document.getElementById("dummyEmail").value;
+            const dummyCard = document.getElementById("dummyCard").value;
+            const dummyCVV = document.getElementById("dummyCVV").value;
+            const totalAmount = calculateTotal();
+
+            // Generate a dummy bill
+            const billDetails = `
+            <div style="text-align: center; margin-top: 50px; font-family: Arial, sans-serif;">
+                <h2 style="color: #28a745;">Payment Successful!</h2>
+                <p><strong>Name:</strong> ${details.payer.name.given_name} ${details.payer.name.surname}</p>
+                <p><strong>Email:</strong> ${details.payer.email_address}</p>
+                <p><strong>Transaction ID:</strong> ${details.id}</p>
+                <p><strong>Amount Paid:</strong> $${details.purchase_units[0].amount.value}</p>
+                <p><strong>Transaction Status:</strong> Simulated (Sandbox Mode)</p>
+            </div>`
+
+            // Replace the page content with the dummy bill
+            document.body.innerHTML = billDetails;
+        });
+        function generatePDF() {
+    // Get the content to print
+    const billContent = document.getElementById("billContent").innerHTML;
+
+    // Initialize jsPDF
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    // Add content to PDF
+    doc.html(billContent, {
+        callback: function (doc) {
+            // Save the PDF locally
+            doc.save("dummy-bill.pdf");
+        },
+        x: 10,
+        y: 10,
+        width: 180, // Adjust width as needed
+        windowWidth: 800, // Use the full browser width for rendering
+    });
+}
+
+    </script>
+</body>
+</html>

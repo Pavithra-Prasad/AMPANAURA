@@ -1,0 +1,16 @@
+# Ignore node_modules in both Frontend and Backend
+node_modules/
+
+# Environment variables (contains secrets)
+.env
+
+# macOS system files
+.DS_Store
+
+# Build output
+build/
+dist/
+
+# IDE files
+.vscode/
+.idea/

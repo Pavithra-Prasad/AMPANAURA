@@ -1,0 +1,604 @@
+/* ========== Global ========== */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial', sans-serif;
+  background-color: #f9f9f9;
+  min-height: 100vh;
+}
+
+.page-body {
+  background-color: #f9f9f9;
+}
+
+/* ========== Navbar ========== */
+.app-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background-color: rgba(6, 128, 87, 0.95);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  flex-wrap: wrap;
+}
+
+.navbar-brand a {
+  color: white;
+  font-size: 1.4rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.navbar-links {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+.navbar-links li a {
+  color: white;
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 6px 12px;
+  border-radius: 20px;
+  transition: background-color 0.2s;
+}
+
+.navbar-links li a:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ========== Auth Container ========== */
+.auth-container {
+  max-width: 420px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: white;
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.12);
+  border-radius: 12px;
+}
+
+.auth-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: rgba(6, 128, 87);
+}
+
+/* ========== Form controls ========== */
+.form-label {
+  font-weight: 500;
+  color: #333;
+}
+
+.form-control:focus {
+  border-color: rgba(6, 128, 87);
+  box-shadow: 0 0 5px rgba(36, 170, 83, 0.4);
+}
+
+/* ========== Buttons ========== */
+.btn-auth {
+  width: 100%;
+  background-color: rgba(6, 128, 87);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-auth:hover {
+  background-color: rgba(5, 105, 72);
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background-color: rgb(6, 128, 87) !important;
+  border: none !important;
+}
+
+.btn-primary:hover {
+  background-color: #055f48 !important;
+}
+
+/* ========== Links ========== */
+.toggle-link {
+  color: rgba(6, 128, 87);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.toggle-link:hover {
+  text-decoration: underline;
+}
+
+/* ========== Messages ========== */
+.text-success {
+  color: #28a745;
+  text-align: center;
+  margin-top: 12px;
+}
+
+.text-danger {
+  color: #dc3545;
+}
+
+/* ========== Main content ========== */
+.main-content {
+  padding: 0;
+  min-height: 60vh;
+}
+
+/* ========== User list ========== */
+.list-group-item {
+  border-left: 3px solid rgba(6, 128, 87);
+}
+
+/* ========== Home Page ========== */
+.best-seller-heading {
+  text-align: center;
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+.best-seller-heading h2 {
+  font-size: 2rem;
+  color: #067e57;
+  font-weight: bold;
+}
+
+/* ========== Custom Carousel ========== */
+.carousel-wrapper {
+  position: relative;
+  max-width: 100%;
+  height: 500px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: #000;
+}
+
+.carousel-slide {
+  width: 100%;
+  height: 100%;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.5s ease;
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  font-size: 2rem;
+  padding: 10px 18px;
+  cursor: pointer;
+  border-radius: 50%;
+  z-index: 10;
+  transition: background-color 0.2s;
+}
+
+.carousel-btn:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.carousel-btn-prev {
+  left: 15px;
+}
+
+.carousel-btn-next {
+  right: 15px;
+}
+
+.carousel-dots {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.carousel-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.carousel-dot.active {
+  background-color: white;
+}
+
+/* ========== Categories ========== */
+.brand-section {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+/* ========== Toast Notification ========== */
+.toast-notification {
+  position: fixed;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 28px;
+  border-radius: 8px;
+  color: white;
+  font-size: 1rem;
+  font-weight: 500;
+  z-index: 9999;
+  animation: slideDown 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.toast-notification.success {
+  background-color: rgb(6, 128, 87);
+}
+
+.toast-notification.warning {
+  background-color: #e67e22;
+}
+
+@keyframes slideDown {
+  from {
+    top: 0;
+    opacity: 0;
+  }
+
+  to {
+    top: 70px;
+    opacity: 1;
+  }
+}
+
+.brand-logo {
+  width: 120px;
+  margin: 10px;
+  border-radius: 8px;
+}
+
+.product-card-img {
+  height: 200px;
+  object-fit: cover;
+}
+
+/* ========== Cart ========== */
+.cart-container {
+  margin-top: 20px;
+  padding: 20px;
+  background-color: #f8f9fa;
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+.cart-item img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.cart-item .details {
+  flex: 1;
+  text-align: center;
+}
+
+/* ========== Wishlist ========== */
+.wishlist-container {
+  margin-top: 20px;
+  padding: 20px;
+  background-color: #f8f9fa;
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.wishlist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.wishlist-item:last-child {
+  border-bottom: none;
+}
+
+.wishlist-item img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.wishlist-item .details {
+  flex-grow: 1;
+  padding-left: 20px;
+}
+
+/* ========== About ========== */
+.about-images {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.about-images img {
+  width: 30%;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-images img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* ========== My Account ========== */
+.account-container {
+  margin: 20px auto;
+  max-width: 600px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+}
+
+.account-header {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: rgb(6, 128, 87);
+  margin-bottom: 20px;
+}
+
+.account-banner {
+  background-color: #f9c74f;
+  color: #333;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.account-details {
+  list-style: none;
+  padding: 0;
+}
+
+.account-details li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.account-details li:last-child {
+  border-bottom: none;
+}
+
+.account-details li a {
+  color: rgb(6, 128, 87);
+  text-decoration: none;
+}
+
+.account-details li a:hover {
+  text-decoration: underline;
+}
+
+/* ========== Help ========== */
+.help-container {
+  margin-top: 20px;
+  padding: 20px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.help-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.help-buttons button {
+  flex: 1;
+  margin: 0 5px;
+  padding: 10px;
+  font-size: 1rem;
+}
+
+/* ========== Checkout ========== */
+.checkout-container {
+  background-color: #afbfae;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+  max-width: 700px;
+  margin: 50px auto;
+}
+
+.checkout-container h2,
+.checkout-container h3 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* ========== Logout ========== */
+.logout-container {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* ========== Footer ========== */
+.app-footer {
+  margin-top: 40px;
+}
+
+/* ========== Hamburger Menu Toggle ========== */
+.nav-toggle {
+  display: none;
+  /* Hidden checkbox */
+}
+
+.nav-toggle-label {
+  display: none;
+  /* Hidden on desktop */
+  cursor: pointer;
+  padding: 10px;
+}
+
+.nav-toggle-label span,
+.nav-toggle-label span::before,
+.nav-toggle-label span::after {
+  display: block;
+  background: white;
+  height: 3px;
+  width: 25px;
+  border-radius: 2px;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.nav-toggle-label span::before,
+.nav-toggle-label span::after {
+  content: '';
+  position: absolute;
+}
+
+.nav-toggle-label span::before {
+  top: -8px;
+}
+
+.nav-toggle-label span::after {
+  top: 8px;
+}
+
+/* ========== Responsive Design (Mobile ≤ 768px) ========== */
+@media (max-width: 768px) {
+
+  /* Show hamburger icon on mobile */
+  .nav-toggle-label {
+    display: block;
+  }
+
+  /* Hide nav links by default on mobile */
+  .navbar-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    gap: 0;
+    margin-top: 10px;
+  }
+
+  /* Show nav links when checkbox is checked */
+  .nav-toggle:checked~.navbar-links {
+    display: flex;
+  }
+
+  .navbar-links li a {
+    display: block;
+    padding: 10px 16px;
+    border-radius: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Auth forms full width on mobile */
+  .auth-container {
+    margin: 20px 15px;
+    max-width: 100%;
+  }
+
+  /* Carousel reduced height */
+  .carousel-wrapper {
+    height: 250px;
+  }
+
+  /* Brand logos smaller */
+  .brand-logo {
+    width: 70px;
+  }
+
+  /* About images stack vertically */
+  .about-images {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .about-images img {
+    width: 80%;
+  }
+
+  /* Help buttons stack */
+  .help-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .help-buttons button {
+    margin: 0;
+  }
+
+  /* Account and help containers full width */
+  .account-container,
+  .help-container,
+  .checkout-container {
+    margin: 20px 15px;
+    max-width: 100%;
+  }
+}
+
+/* ========== Tablet (769px - 1024px) ========== */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .navbar-links li a {
+    font-size: 0.8rem;
+    padding: 5px 8px;
+  }
+
+  .carousel-wrapper {
+    height: 350px;
+  }
+
+  .brand-logo {
+    width: 90px;
+  }
+}

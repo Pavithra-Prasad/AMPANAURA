@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+     <link rel="icon" href="/favicon.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
+        crossorigin="anonymous"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://code.jquery.com/jquery-3.7.1.min.js"
+      integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+      crossorigin="anonymous"
+    ></script>
+    <style>
+        .card{
+            margin-top: 20%; /* Add space between the image and the cards */
+        }
+        .accordion accordion-flush{
+          margin-top: 0%;
+          margin-bottom: 80%;
+        }
+    </style>
+    <title>Lab 5</title>
+
+    <script></script>
+  </head>
+
+  <body>
+    <!--Navbar-->
+
+    <!--Caraousel-->
+
+    <!--Cards-->
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-4">
+
+                <div class="card">
+                    <img src="serum.jpeg" class="card-img-top" alt="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">Bottle Label MockUp</h5>
+                        <p class="card-text">Serum which helps to fight acne marks</p>
+                        <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="shamp.jpeg" class="card-img-top" alt="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">Necessaire</h5>
+                        <p class="card-text">Rosemary Shampoo</p>
+                        <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="moistu.jpeg" class="card-img-top" alt="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">Honest</h5>
+                        <p class="card-text">The Daily Calm LightWeight Moisturizer</p>
+                        <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--Accordian-->
+    <div class="accordion accordion-flush" id="accordionFlush">
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="flush-headingOne">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
+             Bottle Label MockUp
+            </button>
+          </h2>
+          <div id="flush-collapseOne" class="accordion-collapse collapse show" aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlush">
+            <div class="accordion-body">
+              <strong>Serum which helps to fight acne marks.</strong>  Exfoliates the skin and unclogs pores, which can help reduce the occurrence of future breakouts while fading marks.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="flush-headingTwo">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo">
+             Necessaire
+            </button>
+          </h2>
+          <div id="flush-collapseTwo" class="accordion-collapse collapse show" aria-labelledby="flush-headingTwo" data-bs-parent="#accordionFlush">
+            <div class="accordion-body">
+              <strong>Rosemary helps growing new hair.</strong>  Rosemary shampoo can improve hair texture by strengthening the hair shaft, resulting in smoother, shinier hair. Rosemary is rich in antioxidants, which protect hair from environmental damage. 
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="flush-headingThree">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseThree" aria-expanded="false" aria-controls="flush-collapseThree">
+              Honest
+            </button>
+          </h2>
+          <div id="flush-collapseThree" class="accordion-collapse collapse show" aria-labelledby="flush-headingThree" data-bs-parent="#accordionFlush">
+            <div class="accordion-body">
+              <strong>The Daily Calm LightWeight Moisturizer.</strong> A lightweight moisturizer provides just the right amount of hydration, preventing the skin from producing excess oil to compensate for dryness.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    <!--Footer-->
+    <footer class=" text-center" style="background-color: rgb(15, 11, 11); color: rgb(242, 238, 238);">
+        <div class="footer-content">
+            <h3>AA & Co.</h3>
+            <p>Contact here:</p> 
+    
+        <!-- Grid container -->
+        <div class="container p-4 pb-0 style">
+          <!--Section: Social media -->
+          <section class="mb-4">
+            <!--Facebook -->
+            <a
+            data-mdb-ripple-init
+              class="btn text-white btn-floating m-1"
+              style="background-color: #3b5998;"
+              href="https://www.facebook.com/login.php/"
+              role="button"
+              ><i class="fab fa-facebook-f"></i
+            ></a>
+      
+            <!--Twitter--> 
+            <a
+              data-mdb-ripple-init
+              class="btn text-white btn-floating m-1"
+              style="background-color: #55acee;"
+              href="https://x.com/i/flow/login?input_flow_data=%7B%22requested_variant%22%3A%22eyJteCI6IjIifQ%3D%3D%22%7D"
+              role="button"
+              ><i class="fab fa-twitter"></i
+            ></a>
+      
+            <!--Google -->
+            <a
+              data-mdb-ripple-init
+              class="btn text-white btn-floating m-1"
+              style="background-color: #dd4b39;"
+              href="https://www.google.com/"
+              role="button"
+              ><i class="fab fa-google"></i
+            ></a>
+      
+            <!--Instagram--> 
+            <a
+              data-mdb-ripple-init
+              class="btn text-white btn-floating m-1"
+              style="background-color: #ac2bac;"
+              href="https://www.instagram.com/accounts/login/"
+              role="button"
+              ><i class="fab fa-instagram"></i
+            ></a>
+      
+            <!--Linkedin--> 
+            <a
+              data-mdb-ripple-init
+              class="btn text-white btn-floating m-1"
+              style="background-color: #0082ca;"
+              href="https://www.linkedin.com/"
+              role="button"
+              ><i class="fab fa-linkedin-in"></i
+            ></a>
+            
+          </section>
+          <!--Section: Social media -->
+        </div>
+        <!--Grid container -->
+      
+        <!-- Copyright -->
+        <div class="text-center p-3" style="background-color: rgb(139, 183, 150); color: white;">
+          © 2024 Copyright:
+          <a class="text-white" href="#">All Copyright Reserved</a>
+        </div>
+    </footer>
+  </body>
+</html>
+
+<!-- 
+Additional Links
+https://getbootstrap.com/docs/5.3/getting-started/introduction/
+https://bootstrap-cheatsheet.themeselection.com/
+https://mdbootstrap.com/docs/standard/content-styles/images/
+-->
